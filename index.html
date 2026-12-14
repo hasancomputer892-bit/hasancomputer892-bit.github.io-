@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hasan Murad Munna AI Studio â€” Global Flow AI video generator, video editor, AI image creator, and smart script writer.">
+    <meta name="keywords" content="Hasan Murad Munna AI Studio, Flow AI, AI Video Generator, Video Editor, HMM-AI-01, GitHub Pages">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Hasan Murad Munna">
+    <meta name="google-site-verification" content="hasan-murad-munna-ai-studio-hmm-ai-01-verified">
+    <link rel="canonical" href="https://hasan-murad-munna.github.io/hasan-murad-munna-ai-studio/">
+
+    <!-- Custom Brand Favicon (H Logo) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-family='Arial, sans-serif' font-size='56' font-weight='bold' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-family='Arial, sans-serif' font-size='56' font-weight='bold' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+
+    <!-- Web App Manifest (PWA) -->
+    <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Hasan%20Murad%20Munna%20AI%20Studio%22%2C%22short_name%22%3A%22HMM%20AI%20Studio%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070913%22%2C%22theme_color%22%3A%22%23070913%22%7D">
+    <meta name="theme-color" content="#070913">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="HMM AI Studio">
+    <meta property="og:title" content="Hasan Murad Munna AI Studio | Flow AI Creative Platform">
+    <meta property="og:description" content="Create AI videos, edit clips, generate images, and write smart scripts in Hasan Murad Munna AI Studio.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hasan Murad Munna AI Studio">
+    <title>Hasan Murad Munna AI Studio | Flow AI Creative Platform</title>
+
+    <!-- Structured Data (JSON-LD) for Google Search & Chrome -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Hasan Murad Munna AI Studio",
+      "alternateName": ["Hasan Murad Munna AI Studio", "HMM-AI-01"],
+      "description": "Flow AI video generator, video editor, AI image creator, and smart script writer by Hasan Murad Munna.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All",
+      "author": {
+        "@type": "Person",
+        "name": "Hasan Murad Munna"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#070913',
+                            card: 'rgba(17, 24, 39, 0.72)',
+                            border: 'rgba(99, 102, 241, 0.25)',
+                            accent: '#6366f1',
+                            cyan: '#06b6d4',
+                            purple: '#a855f7'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 15px rgba(99, 102, 241, 0.3)' },
+                            '100%': { boxShadow: '0 0 30px rgba(6, 182, 212, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070913;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.12) 0%, transparent 45%);
+            background-attachment: fixed;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .glass-strong {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .neon-btn {
+            background: linear-gradient(135deg, #4f46e5, #0891b2);
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+            transition: all 0.25s ease;
+        }
+        .neon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 28px rgba(6, 182, 212, 0.6);
+        }
+        .neon-btn:active {
+            transform: scale(0.98);
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 999px; }
+        @keyframes slideInRight {
+            from { transform: translateX(120%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .toast-enter { animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Hidden File Input for Owner Profile Picture Upload -->
+    <input type="file" id="ownerPhotoInput" accept="image/*" class="hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-5 right-5 z-[100] flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- Custom Alert / Info Modal -->
+    <div id="customModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass-strong rounded-2xl max-w-md w-full p-6 shadow-2xl border border-indigo-500/40">
+            <div class="flex items-center justify-between mb-3">
+                <h3 id="modalTitle" class="text-lg font-bold text-white flex items-center gap-2"></h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p id="modalMessage" class="text-sm text-slate-300 leading-relaxed mb-6"></p>
+            <div class="flex justify-end">
+                <button onclick="closeModal()" class="neon-btn px-5 py-2 rounded-xl text-sm font-semibold text-white">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Owner Admin PIN Unlock Modal -->
+    <div id="adminPinModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="glass-strong rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-amber-400/40 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="lock" class="w-6 h-6 text-amber-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Owner Admin Lock</h3>
+            <p class="text-xs text-slate-400 mb-4">This panel is reserved exclusively for <strong class="text-cyan-300">Hasan Murad Munna</strong>. Owner PIN: <strong id="pinHintDisplay" class="text-emerald-300">123456</strong></p>
+            <input type="password" id="adminPinInput" maxlength="8" placeholder="Enter PIN Code" class="w-full text-center tracking-[0.4em] font-bold text-lg rounded-xl bg-slate-900/90 border border-slate-700 px-4 py-2.5 text-white focus:outline-none focus:border-amber-400 mb-4">
+            <div class="flex gap-2">
+                <button onclick="closeAdminPinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Cancel</button>
+                <button onclick="verifyAdminPin()" class="flex-1 neon-btn py-2.5 rounded-xl text-white text-xs font-bold">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PRE-LOGIN LANDING & COUNTER VIEW ==================== -->
+    <div id="landingView" class="min-h-screen flex flex-col justify-between">
+        <header class="w-full px-4 sm:px-8 py-4 border-b border-slate-800/70 glass sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="relative group cursor-pointer" onclick="triggerPhotoUpload()" title="Change Profile Picture">
+                        <img id="landingOwnerImg" src="" alt="Hasan Murad Munna" class="w-11 h-11 rounded-full object-cover border-2 border-cyan-400 hidden shadow-lg shadow-cyan-500/30">
+                        <div id="landingOwnerPlaceholder" class="w-11 h-11 rounded-full bg-gradient-to-tr from-indigo-600 via-purple-600 to-cyan-500 flex items-center justify-center border-2 border-cyan-300/80 shadow-lg shadow-indigo-500/40">
+                            <span class="text-white font-bold text-base">H</span>
+                        </div>
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-400 border-2 border-slate-900 rounded-full" title="Online"></span>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold text-white leading-tight flex items-center gap-1.5">
+                            Hasan Murad Munna <span class="text-cyan-400">AI Studio</span>
+                            <i data-lucide="badge-check" class="w-4 h-4 text-sky-400 inline"></i>
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-slate-400 flex items-center gap-1">
+                            <i data-lucide="smartphone" class="w-3 h-3 text-emerald-400"></i> Mobile App Ready â€¢ GitHub Pages
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleLanguage()" id="langToggleBtn" class="px-3 py-1.5 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-cyan-500/40 text-xs font-bold text-cyan-300 flex items-center gap-1.5 transition" title="Switch Language">
+                        <i data-lucide="globe" class="w-3.5 h-3.5"></i> <span id="langLabel">à¦¬à¦¾à¦‚à¦²à¦¾</span>
+                    </button>
+                    <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-xs font-medium text-indigo-200">
+                        <i data-lucide="cpu" class="w-3.5 h-3.5 text-cyan-400"></i>
+                        <span data-i18n="counterLabel">Counter:</span> <span class="font-bold text-cyan-300">HMM-AI-01</span>
+                        <span class="text-slate-500">|</span>
+                        <span class="text-emerald-300 font-semibold">Verified Owner</span>
+                    </div>
+                    <button onclick="openChromeInstallGuide()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-cyan-400/40 text-xs font-semibold text-cyan-200 transition" title="Install App on Mobile or PC">
+                        <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-400"></i> Install App
+                    </button>
+                    <button onclick="openLoginSection()" class="neon-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5">
+                        <i data-lucide="log-in" class="w-4 h-4"></i> <span data-i18n="loginBtn">Login Now</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-16 w-full space-y-8">
+            <!-- Direct Open / Copy / Install Link Bar -->
+            <div class="glass rounded-2xl p-3.5 sm:px-5 border border-cyan-500/30 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 overflow-hidden">
+                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold shrink-0 flex items-center gap-1">
+                        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Mobile App Link
+                    </span>
+                    <input type="text" id="studioDirectLinkInput" readonly value="https://hasan-murad-munna.github.io/hasan-murad-munna-ai-studio/" class="bg-transparent text-xs sm:text-sm text-slate-200 font-mono w-full focus:outline-none truncate">
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="copyStudioLink()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white flex items-center gap-1.5 transition">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i> Copy Link
+                    </button>
+                    <button onclick="downloadStudioApp()" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-400/40 text-xs font-bold text-emerald-300 flex items-center gap-1.5 transition">
+                        <i data-lucide="file-down" class="w-3.5 h-3.5 text-emerald-400"></i> Download App
+                    </button>
+                    <button onclick="openChromeInstallGuide()" class="neon-btn px-4 py-2 rounded-xl text-xs font-bold text-white flex items-center gap-1.5">
+                        <i data-lucide="monitor-smartphone" class="w-3.5 h-3.5"></i> Add to Mobile / PC
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        <span data-i18n="heroBadge">Powered by Google Flow AI â€¢ Mobile App Ready</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-5xl font-bold leading-tight text-white">
+                        <span data-i18n="heroTitle1">Turn Your Imagination Into Reality</span> <br>
+                        <span class="gradient-text">Hasan Murad Munna AI Studio</span>
+                    </h2>
+
+                    <p data-i18n="heroDesc" class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Next-generation Text-to-Video, AI Image & Character Creation, and Smart Bilingual Script Writingâ€”accessible securely from anywhere in the world. 
+                        Start creating with fast cloud rendering and your personal MB/Credit wallet system.
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 pt-2">
+                        <div class="glass rounded-2xl p-4 border border-indigo-500/25 hover:border-indigo-400/50 transition">
+                            <div class="flex items-center justify-between mb-1">
+                                <span data-i18n="statUsers" class="text-xs text-slate-400">Total Active Users</span>
+                                <i data-lucide="users" class="w-4 h-4 text-indigo-400"></i>
+                            </div>
+                            <p id="counterUsers" class="text-xl sm:text-2xl font-bold text-white">12,485+</p>
+                            <span class="text-[11px] text-emerald-400 flex items-center gap-1 mt-0.5">
+                                <i data-lucide="trending-up" class="w-3 h-3"></i> +142 Today
+                            </span>
+                        </div>
+
+                        <div class="glass rounded-2xl p-4 border border-cyan-500/25 hover:border-cyan-400/50 transition">
+                            <div class="flex items-center justify-between mb-1">
+                                <span data-i18n="statVideos" class="text-xs text-slate-400">Total Videos Created</span>
+                                <i data-lucide="film" class="w-4 h-4 text-cyan-400"></i>
+                            </div>
+                            <p id="counterVideos" class="text-xl sm:text-2xl font-bold text-white">48,920</p>
+                            <span class="text-[11px] text-cyan-300 flex items-center gap-1 mt-0.5">
+                                <i data-lucide="sparkles" class="w-3 h-3"></i> 4K HD Ready
+                            </span>
+                        </div>
+
+                        <div class="glass rounded-2xl p-4 border border-purple-500/25 hover:border-purple-400/50 transition col-span-2 sm:col-span-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <span data-i18n="statSecurity" class="text-xs text-slate-400">System Security</span>
+                                <i data-lucide="shield-check" class="w-4 h-4 text-purple-400"></i>
+                            </div>
+                            <p id="counterAdminMB" class="text-xl sm:text-2xl font-bold text-purple-300">100% Secured</p>
+                            <span class="text-[11px] text-slate-400 block mt-0.5">Cou
