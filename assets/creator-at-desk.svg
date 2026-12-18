@@ -15,6 +15,10 @@
       <stop offset=".5" stop-color="#818cf8"/>
       <stop offset="1" stop-color="#c4b5fd"/>
     </linearGradient>
+    <radialGradient id="screenGlow">
+      <stop stop-color="#67e8f9" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#67e8f9" stop-opacity="0"/>
+    </radialGradient>
     <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
       <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020617" flood-opacity=".55"/>
     </filter>
@@ -24,6 +28,12 @@
     <circle cx="86" cy="86" r="22"/>
     <circle cx="86" cy="86" r="38" opacity=".45"/>
     <path d="M510 52h44M532 30v44" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <ellipse cx="366" cy="260" rx="198" ry="170" fill="url(#screenGlow)" opacity=".78"/>
+  <g fill="#67e8f9" opacity=".16">
+    <circle cx="54" cy="128" r="5"/><circle cx="570" cy="126" r="8"/>
+    <circle cx="538" cy="218" r="3"/><circle cx="41" cy="298" r="4"/>
   </g>
 
   <ellipse cx="322" cy="462" rx="238" ry="28" fill="#020617" opacity=".5"/>
