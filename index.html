@@ -22,6 +22,8 @@
     .tabs{display:flex;gap:10px;margin:26px 0 0;flex-wrap:wrap}.tab,button,.button{font:inherit;font-weight:650;border:1px solid #40516b;border-radius:10px;padding:10px 15px;background:#1a2940;color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.tab[aria-selected="true"],.primary{background:linear-gradient(120deg,#4f46e5,#0891b2);border-color:transparent}.tab:hover,button:hover,.button:hover{filter:brightness(1.13)}.tab:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
     .panel h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-weight:650}input,textarea,select{width:100%;border:1px solid #40516b;border-radius:9px;background:#091525;color:var(--text);padding:11px 12px;font:inherit}textarea{min-height:115px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.note{font-size:.9rem;color:var(--muted)}.notice{border-color:#35566e}.notice strong{color:var(--cyan)}footer{padding:25px 0 40px;color:var(--muted);font-size:.9rem}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d1fae5;color:#052e16;border-radius:9px;padding:10px 16px;box-shadow:0 6px 25px #0008;display:none;max-width:calc(100% - 32px)}[hidden]{display:none!important}
     .hero-visual{isolation:isolate}.hero-visual::after{content:"ORIGINAL CINEMATIC ART";position:absolute;right:7%;bottom:8px;z-index:3;padding:7px 11px;border:1px solid rgba(103,232,249,.38);border-radius:999px;background:rgba(7,17,31,.82);color:#c9fbff;font-size:.68rem;font-weight:800;letter-spacing:.12em;box-shadow:0 10px 30px rgba(2,8,23,.38);backdrop-filter:blur(8px)}.hero-visual img{width:min(520px,104%)}
+    .ai-studio .ai-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.ai-studio h2{margin-bottom:4px}.ai-studio .ai-subtitle{margin:0 0 16px}.ai-studio textarea{min-height:96px}.ai-studio .ai-controls select{width:auto;min-width:190px}.ai-status{min-height:1.6em;margin-top:10px;color:var(--cyan);font-size:.92rem}.ai-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.ai-preview{min-width:0;background:#091525;border:1px solid var(--line);border-radius:12px;padding:12px}.ai-preview h3{margin:0 0 10px}.ai-preview img,.ai-preview video{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:#050814;border-radius:9px}.ai-preview canvas{display:none}.ai-download{display:none;margin-top:10px}.ai-studio button:disabled{cursor:wait;opacity:.65}
+    @media(max-width:640px){.ai-preview-grid{grid-template-columns:1fr}.ai-studio .ai-heading{align-items:center}.ai-studio .ai-controls select{width:100%}}
     @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:34px}.hero-visual{min-height:280px;order:-1}.hero-visual img{width:min(390px,92vw)}.hero h1{font-size:clamp(2.1rem,12vw,3.4rem)}}@media(max-width:640px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.linkrow{align-items:stretch;flex-direction:column}.hero{padding-top:24px}.linkbar,.panel,.notice{padding:16px}.hero-visual::after{right:50%;bottom:2px;transform:translateX(50%);white-space:nowrap}}
   </style>
 </head>
@@ -36,6 +38,40 @@
       </div>
       <div class="hero-visual" aria-label="কম্পিউটারে কাজ করা একজন ক্রিয়েটরের illustration">
         <img src="./assets/creator-at-desk.svg" alt="কম্পিউটারে কাজ করা একজন ক্রিয়েটর">
+      </div>
+    </section>
+    <section class="panel ai-studio" id="ai-studio" aria-labelledby="ai-title">
+      <div class="ai-heading">
+        <div>
+          <h2 id="ai-title">AI ছবি ও ভিডিও স্টুডিও</h2>
+          <p class="muted ai-subtitle" id="ai-subtitle">প্রম্পট লিখে ছবি তৈরি করুন, তারপর সেটি দিয়ে ছোট অ্যানিমেটেড ভিডিও বানান।</p>
+        </div>
+        <button id="ai-lang-toggle" type="button" aria-label="Switch AI Studio language">English</button>
+      </div>
+      <label for="ai-prompt" class="muted" id="ai-prompt-label">আপনার প্রম্পট</label>
+      <textarea id="ai-prompt" placeholder="যেমন: সূর্যাস্তে ঢাকার ভবিষ্যৎমুখী skyline, neon reflections..." aria-describedby="ai-status"></textarea>
+      <div class="actions ai-controls">
+        <select id="ai-ratio" aria-label="ছবির অনুপাত">
+          <option value="1024x1024">1:1 (Logo / Post)</option>
+          <option value="1280x720">16:9 (Video / Banner)</option>
+          <option value="720x1280">9:16 (Reels / Shorts)</option>
+        </select>
+        <button class="primary" id="ai-generate-image" type="button">ছবি তৈরি করুন</button>
+        <button id="ai-generate-video" type="button">ভিডিও তৈরি করুন (.webm)</button>
+      </div>
+      <div class="ai-status" id="ai-status" role="status" aria-live="polite"></div>
+      <div class="ai-preview-grid">
+        <div class="ai-preview">
+          <h3 id="ai-image-heading">ছবির প্রিভিউ</h3>
+          <img id="ai-result-image" alt="তৈরি করা ছবির প্রিভিউ" hidden>
+          <a class="button ai-download" id="ai-download-image" download="ai-image.png">ছবি ডাউনলোড</a>
+        </div>
+        <div class="ai-preview">
+          <h3 id="ai-video-heading">ভিডিও প্রিভিউ</h3>
+          <video id="ai-result-video" controls playsinline hidden></video>
+          <canvas id="ai-video-canvas" width="1280" height="720"></canvas>
+          <a class="button ai-download" id="ai-download-video" download="ai-video.webm">ভিডিও ডাউনলোড</a>
+        </div>
       </div>
     </section>
     <section class="linkbar" aria-label="ওয়েবসাইটের লিংক"><label for="site-link" data-site-copy="site-link-label">এই ওয়েবসাইটের ঠিকানা</label><div class="linkrow"><input id="site-link" readonly value="https://hasancomputer892-bit.github.io/hasancomputer892-bit.github.io-/"><button id="copy-link" data-site-copy="copy-link" type="button">লিংক কপি</button></div></section>
@@ -108,6 +144,256 @@
         }
       }
       $('copy-link').addEventListener('click', () => copyText($('site-link').value, 'লিংক পাওয়া যায়নি।'));
+    })();
+  </script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const copy = {
+        bn: {
+          title: 'AI ছবি ও ভিডিও স্টুডিও',
+          subtitle: 'প্রম্পট লিখে ছবি তৈরি করুন, তারপর সেটি দিয়ে ছোট অ্যানিমেটেড ভিডিও বানান।',
+          promptLabel: 'আপনার প্রম্পট',
+          placeholder: 'যেমন: সূর্যাস্তে ঢাকার ভবিষ্যৎমুখী skyline, neon reflections...',
+          ratioLabel: 'ছবির অনুপাত',
+          imageAlt: 'তৈরি করা ছবির প্রিভিউ',
+          generateImage: 'ছবি তৈরি করুন',
+          generateVideo: 'ভিডিও তৈরি করুন (.webm)',
+          imageHeading: 'ছবির প্রিভিউ',
+          videoHeading: 'ভিডিও প্রিভিউ',
+          downloadImage: 'ছবি ডাউনলোড',
+          downloadVideo: 'ভিডিও ডাউনলোড',
+          needPrompt: 'আগে একটি প্রম্পট লিখুন।',
+          loadingImage: 'ছবি লোড হচ্ছে; পাবলিক সার্ভিস ব্যর্থ হলে লোকাল প্রিভিউ তৈরি হবে...',
+          readyImage: 'ছবি প্রস্তুত।',
+          imageFailed: 'ছবি তৈরি করা যায়নি। আবার চেষ্টা করুন।',
+          renderingVideo: '৫ সেকেন্ডের অ্যানিমেটেড ভিডিও তৈরি হচ্ছে...',
+          readyVideo: 'ভিডিও প্রস্তুত।',
+          videoUnsupported: 'এই ব্রাউজারে ভিডিও রেকর্ডিং সমর্থিত নয়।',
+          videoFailed: 'ভিডিও তৈরি করা যায়নি। ব্রাউজারের অনুমতি ও সমর্থন পরীক্ষা করুন।'
+        },
+        en: {
+          title: 'AI Image & Video Studio',
+          subtitle: 'Write a prompt to generate an image, then turn it into a short animated video.',
+          promptLabel: 'Your prompt',
+          placeholder: 'Example: Futuristic Dhaka skyline at sunset, neon reflections...',
+          ratioLabel: 'Image aspect ratio',
+          imageAlt: 'Generated image preview',
+          generateImage: 'Generate Image',
+          generateVideo: 'Generate Video (.webm)',
+          imageHeading: 'Image Preview',
+          videoHeading: 'Video Preview',
+          downloadImage: 'Download Image',
+          downloadVideo: 'Download Video',
+          needPrompt: 'Please enter a prompt first.',
+          loadingImage: 'Loading image; a local preview will be created if the public service fails...',
+          readyImage: 'Image ready.',
+          imageFailed: 'Could not create an image. Please try again.',
+          renderingVideo: 'Rendering a 5-second animated video...',
+          readyVideo: 'Video ready.',
+          videoUnsupported: 'Video recording is not supported in this browser.',
+          videoFailed: 'Could not create the video. Check browser support and permissions.'
+        }
+      };
+      let language = 'bn';
+      const imageButton = $('ai-generate-image');
+      const videoButton = $('ai-generate-video');
+      const promptInput = $('ai-prompt');
+      const status = $('ai-status');
+
+      function applyLanguage() {
+        const text = copy[language];
+        $('ai-title').textContent = text.title;
+        $('ai-subtitle').textContent = text.subtitle;
+        $('ai-prompt-label').textContent = text.promptLabel;
+        promptInput.placeholder = text.placeholder;
+        $('ai-ratio').setAttribute('aria-label', text.ratioLabel);
+        $('ai-result-image').alt = text.imageAlt;
+        imageButton.textContent = text.generateImage;
+        videoButton.textContent = text.generateVideo;
+        $('ai-image-heading').textContent = text.imageHeading;
+        $('ai-video-heading').textContent = text.videoHeading;
+        $('ai-download-image').textContent = text.downloadImage;
+        $('ai-download-video').textContent = text.downloadVideo;
+        $('ai-lang-toggle').textContent = language === 'bn' ? 'English' : 'বাংলা';
+      }
+
+      function createFallbackImage(prompt, width, height) {
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Canvas is unavailable');
+        const gradient = context.createLinearGradient(0, 0, width, height);
+        gradient.addColorStop(0, '#0f172a');
+        gradient.addColorStop(0.5, '#312e81');
+        gradient.addColorStop(1, '#0284c7');
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, width, height);
+        context.fillStyle = 'rgba(255,255,255,0.08)';
+        for (let index = 0; index < 12; index += 1) {
+          context.beginPath();
+          context.arc((index * 197) % width, (index * 131) % height, 40 + (index % 5) * 22, 0, Math.PI * 2);
+          context.fill();
+        }
+        context.fillStyle = '#f8fafc';
+        context.textAlign = 'center';
+        context.font = `bold ${Math.max(24, Math.floor(width / 24))}px sans-serif`;
+        context.fillText('AI STUDIO PREVIEW', width / 2, height * 0.42);
+        context.fillStyle = '#cbd5e1';
+        context.font = `${Math.max(16, Math.floor(width / 38))}px sans-serif`;
+        context.fillText(prompt.slice(0, 65), width / 2, height * 0.54);
+        return canvas.toDataURL('image/png');
+      }
+
+      imageButton.addEventListener('click', () => {
+        const prompt = promptInput.value.trim();
+        const text = copy[language];
+        if (!prompt) {
+          status.textContent = text.needPrompt;
+          promptInput.focus();
+          return;
+        }
+
+        const [width, height] = $('ai-ratio').value.split('x').map(Number);
+        const image = $('ai-result-image');
+        const download = $('ai-download-image');
+        const seed = Math.floor(Math.random() * 1e7);
+        let fallbackAttempted = false;
+        imageButton.disabled = true;
+        status.textContent = text.loadingImage;
+        image.hidden = false;
+        image.onload = () => {
+          download.href = image.src;
+          download.style.display = 'inline-flex';
+          imageButton.disabled = false;
+          status.textContent = copy[language].readyImage;
+        };
+        image.onerror = () => {
+          if (fallbackAttempted) {
+            imageButton.disabled = false;
+            status.textContent = copy[language].imageFailed;
+            return;
+          }
+          fallbackAttempted = true;
+          try {
+            image.src = createFallbackImage(prompt, width, height);
+          } catch (error) {
+            console.error('Could not create fallback image:', error);
+            imageButton.disabled = false;
+            status.textContent = copy[language].imageFailed;
+          }
+        };
+        image.src = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${width}&height=${height}&seed=${seed}&nologo=true`;
+      });
+
+      videoButton.addEventListener('click', () => {
+        const prompt = promptInput.value.trim();
+        const text = copy[language];
+        if (!prompt) {
+          status.textContent = text.needPrompt;
+          promptInput.focus();
+          return;
+        }
+        if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+          status.textContent = text.videoUnsupported;
+          return;
+        }
+
+        const [width, height] = $('ai-ratio').value.split('x').map(Number);
+        const scale = Math.min(1, 1280 / width, 720 / height);
+        const canvas = $('ai-video-canvas');
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        const context = canvas.getContext('2d');
+        if (!context) {
+          status.textContent = copy[language].videoFailed;
+          return;
+        }
+
+        let stream;
+        try {
+          stream = canvas.captureStream(30);
+          const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+            ? 'video/webm;codecs=vp9'
+            : 'video/webm';
+          const recorder = new MediaRecorder(stream, { mimeType });
+          const chunks = [];
+          const image = $('ai-result-image');
+          const hasImage = !image.hidden && image.complete && image.naturalWidth > 0;
+          videoButton.disabled = true;
+          imageButton.disabled = true;
+          status.textContent = text.renderingVideo;
+
+          recorder.ondataavailable = (event) => {
+            if (event.data.size) chunks.push(event.data);
+          };
+          recorder.onerror = (event) => {
+            console.error('Video recording failed:', event.error);
+            stream.getTracks().forEach((track) => track.stop());
+            videoButton.disabled = false;
+            imageButton.disabled = false;
+            status.textContent = copy[language].videoFailed;
+          };
+          recorder.onstop = () => {
+            stream.getTracks().forEach((track) => track.stop());
+            const blob = new Blob(chunks, { type: 'video/webm' });
+            const videoUrl = URL.createObjectURL(blob);
+            const video = $('ai-result-video');
+            video.src = videoUrl;
+            video.hidden = false;
+            const download = $('ai-download-video');
+            download.href = videoUrl;
+            download.style.display = 'inline-flex';
+            videoButton.disabled = false;
+            imageButton.disabled = false;
+            status.textContent = copy[language].readyVideo;
+          };
+
+          recorder.start();
+          const duration = 5000;
+          const start = performance.now();
+          function drawFrame(now) {
+            const progress = Math.min(1, (now - start) / duration);
+            context.fillStyle = '#090d1a';
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            if (hasImage) {
+              const zoom = 1 + progress * 0.12;
+              const drawWidth = canvas.width * zoom;
+              const drawHeight = canvas.height * zoom;
+              context.drawImage(image, (canvas.width - drawWidth) / 2, (canvas.height - drawHeight) / 2, drawWidth, drawHeight);
+            } else {
+              const gradient = context.createLinearGradient(0, 0, canvas.width * (0.4 + progress), canvas.height);
+              gradient.addColorStop(0, '#0284c7');
+              gradient.addColorStop(1, '#4f46e5');
+              context.fillStyle = gradient;
+              context.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            const captionHeight = Math.min(120, canvas.height * 0.25);
+            context.fillStyle = 'rgba(2,6,23,0.65)';
+            context.fillRect(0, canvas.height - captionHeight, canvas.width, captionHeight);
+            context.fillStyle = '#f8fafc';
+            context.font = `bold ${Math.max(16, Math.min(28, canvas.width / 24))}px sans-serif`;
+            context.textAlign = 'center';
+            context.fillText(prompt.slice(0, 70), canvas.width / 2, canvas.height - Math.max(18, captionHeight / 2) + 8, canvas.width - 24);
+            if (progress < 1) requestAnimationFrame(drawFrame);
+            else recorder.stop();
+          }
+          requestAnimationFrame(drawFrame);
+        } catch (error) {
+          console.error('Could not start video recording:', error);
+          stream?.getTracks().forEach((track) => track.stop());
+          videoButton.disabled = false;
+          imageButton.disabled = false;
+          status.textContent = copy[language].videoFailed;
+        }
+      });
+
+      $('ai-lang-toggle').addEventListener('click', () => {
+        language = language === 'bn' ? 'en' : 'bn';
+        applyLanguage();
+      });
+      applyLanguage();
     })();
   </script>
   <script type="module" src="./admin.js"></script>
