@@ -49,9 +49,9 @@
       <h2 data-site-copy="ai-title">Gemini AI সহায়ক</h2>
       <p class="muted" data-site-copy="ai-help">আপনি যা বানাতে চান তা লিখুন। সাইটটি নিরাপদভাবে Gemini-এর জন্য prompt প্রস্তুত করবে।</p>
       <div class="grid">
-        <div class="field full"><label for="ai-request" data-site-copy="ai-request-label">আপনার কাজ</label><textarea id="ai-request" data-site-placeholder="ai-request-placeholder" placeholder="উদাহরণ: একটি শিশুদের জন্য মোটিভেশনাল 8 সেকেন্ডের ভিডিও prompt বানাও"></textarea></div>
+        <div class="field full"><label for="ai-request" data-site-copy="ai-request-label">আপনার কাজ</label><textarea id="ai-request" data-site-placeholder="ai-request-placeholder" placeholder="উদাহরণ: একটি শিশুদের জন্য মোটিভেশনাল 8 সেকেন্ডের ভিডিও prompt বানাও বা 4-3-3 ফরমেশনের ফুটবল দল সাজাও"></textarea></div>
         <div class="field"><label for="ai-language" data-site-copy="ai-language-label">ভাষা</label><select id="ai-language" data-site-options="ai-language"><option value="bn">বাংলা</option><option value="en">English</option></select></div>
-        <div class="field"><label for="ai-task" data-site-copy="ai-task-label">কাজের ধরন</label><select id="ai-task" data-site-options="ai-task"><option value="video_prompt">ভিডিও prompt</option><option value="script">ভিডিও স্ক্রিপ্ট</option><option value="idea">আইডিয়া ও কনসেপ্ট</option></select></div>
+        <div class="field"><label for="ai-task" data-site-copy="ai-task-label">কাজের ধরন</label><select id="ai-task" data-site-options="ai-task"><option value="video_prompt">ভিডিও prompt</option><option value="script">ভিডিও স্ক্রিপ্ট</option><option value="idea">আইডিয়া ও কনসেপ্ট</option><option value="football_formation">ফুটবল ফরমেশন</option></select></div>
       </div>
       <div class="actions">
         <button class="primary" id="make-ai-request" data-site-copy="make-ai-request" type="button">AI prompt তৈরি</button>
@@ -162,9 +162,14 @@
         const taskNames = {
           video_prompt: 'a detailed, production-ready video prompt',
           script: 'a concise video script with hook, scenes, dialogue or voiceover, and closing',
-          idea: 'multiple creative video concepts with a recommended concept'
+          idea: 'multiple creative video concepts with a recommended concept',
+          football_formation: 'a complete football team formation with player positions, roles, and tactical instructions'
         };
-        const prompt = `Act as a professional creative director. Create ${taskNames[$('ai-task').value]} for this request:\n\n${request}\n\nWrite in ${language}. Include visual composition, camera movement, lighting, pacing, mood, and a polished final result. Do not include inaccessible tools or claims of direct video generation.`;
+        const task = $('ai-task').value;
+        const footballInstructions = task === 'football_formation'
+          ? '\nFor football formation, show a numbered 11-player lineup, goalkeeper, defensive line, midfield line, and attacking line. Include a formation name, player roles, preferred side of the pitch, substitutions, and clear tactical strengths and weaknesses.'
+          : '\nInclude visual composition, camera movement, lighting, pacing, mood, and a polished final result.';
+        const prompt = `Act as a professional creative director and football tactics analyst. Create ${taskNames[task]} for this request:\n\n${request}\n\nWrite in ${language}.${footballInstructions}\nDo not include inaccessible tools or claims of direct video generation.`;
         $('ai-output').textContent = prompt;
         const gemini = $('open-gemini');
         gemini.href = `https://gemini.google.com/app?q=${encodeURIComponent(prompt)}`;
