@@ -136,8 +136,25 @@ function validateSettings(value) {
   return value;
 }
 
+function migrateSavedSettings(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return value;
+  const migrated = { ...value };
+  for (const section of ["copy", "links", "placeholders", "options"]) {
+    const savedSection = migrated[section];
+    if (!savedSection || typeof savedSection !== "object" || Array.isArray(savedSection)) continue;
+    const supportedKeys = new Set(Object.keys(defaultSettings[section]));
+    migrated[section] = Object.fromEntries(
+      Object.entries(savedSection).filter(([key]) => supportedKeys.has(key))
+    );
+  }
+  if (migrated.copy?.["hero-description"] === "ছোট script outline তৈরি করুন অথবা AI সহায়ক দিয়ে আপনার কাজের জন্য prompt প্রস্তুত করুন।") {
+    migrated.copy["hero-description"] = defaultSettings.copy["hero-description"];
+  }
+  return migrated;
+}
+
 function applySettings(value) {
-  const settings = validateSettings(value);
+  const settings = validateSettings(migrateSavedSettings(value));
   for (const [key, text] of Object.entries(settings.copy)) {
     const element = document.querySelector(`[data-site-copy="${CSS.escape(key)}"]`);
     if (element) element.textContent = text;
@@ -241,7 +258,7 @@ if (!firebaseIsConfigured()) {
 
   async function loadSavedSettings() {
     const snapshot = await getDoc(contentRef);
-    const savedSettings = snapshot.exists() ? snapshot.data().settings : defaultSettings;
+    const savedSettings = snapshot.exists() ? migrateSavedSettings(snapshot.data().settings) : defaultSettings;
     applySettings(savedSettings);
     return savedSettings;
   }
