@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Hasan Murad Munna AI Studio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b33;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #243054;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: space-between; align-items: center;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .lang-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
+    }
+    .panel {
+      background: rgba(19, 27, 51, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    textarea {
+      width: 100%; min-height: 96px; resize: vertical;
+      background: #0c1326; color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; font-size: 1rem;
+    }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;
+    }
+    select, button {
+      border-radius: 10px; border: 1px solid var(--border);
+      padding: 10px 14px; font-size: 0.95rem; cursor: pointer;
+    }
+    select { background: #0c1326; color: var(--text); }
+    .primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061021; font-weight: 700; border: none;
+    }
+    .secondary { background: #1e293b; color: var(--text); }
+    .status { margin-top: 10px; font-size: 0.9rem; color: var(--accent); min-height: 20px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .box {
+      background: #0c1326; border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px;
+    }
+    img, video, canvas {
+      width: 100%; border-radius: 10px; display: block; background: #050814;
+    }
+    img:empty { display: none; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    a.dl {
+      display: inline-block; text-decoration: none;
+      background: #0ea5e9; color: #04101c; font-weight: 700;
+      padding: 8px 12px; border-radius: 8px; font-size: 0.9rem;
+    }
+    footer {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      color: var(--muted); font-size: 0.85rem; margin-top: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="title">Hasan Murad Munna AI Studio</h1>
+        <div class="sub" id="subtitle">ফ্রি ছবি জেনারেটর ও ক্যানভাস ভিডিও মেকার (GitHub Pages Ready)</div>
+      </div>
+      <button class="lang-btn" id="langToggle" type="button">English</button>
+    </header>
+
+    <section class="panel">
+      <label for="prompt" id="promptLabel" class="visually-hidden">Prompt</label>
+      <textarea id="prompt" placeholder="যেমন: Futuristic Dhaka skyline at sunset, neon reflections, 4k logo poster..."></textarea>
+      <div class="controls">
+        <select id="ratio" aria-label="Aspect ratio">
+          <option value="1024x1024">1:1 (Logo / Post)</option>
+          <option value="1280x720">16:9 (Video / Banner)</option>
+          <option value="720x1280">9:16 (Reels / Shorts)</option>
+        </select>
+        <button class="primary" id="genImgBtn" type="button">ছবি তৈরি করুন</button>
+        <button class="secondary" id="genVidBtn" type="button">ভিডিও তৈরি করুন (.webm)</button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="grid">
+      <div class="box">
+        <h3 id="imgHeading">ছবির প্রিভিউ</h3>
+        <img id="resultImg" alt="Generated preview" />
+        <div class="actions">
+          <a class="dl" id="dlImg" download="ai-image.png" style="display:none;">ছবি ডাউনলোড</a>
+        </div>
+      </div>
+      <div class="box">
+        <h3 id="vidHeading">ভিডিও প্রিভিউ</h3>
+        <video id="resultVid" controls playsinline style="display:none;"></video>
+        <canvas id="workCanvas" width="1280" height="720" style="display:none;"></canvas>
+        <div class="actions">
+          <a class="dl" id="dlVid" download="ai-video.webm" style="display:none;">ভিডিও ডাউনলোড</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© Hasan Murad Munna AI Studio</span>
+      <a href="./">Home</a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </footer>
+  </div>
+
+  <script>
+    const i18n = {
+      bn: {
+        title: "Hasan Murad Munna AI Studio",
+        subtitle: "ফ্রি ছবি জেনারেটর ও ক্যানভাস ভিডিও মেকার (GitHub Pages Ready)",
+        toggle: "English",
+        placeholder: "যেমন: Futuristic Dhaka skyline at sunset, neon reflections, logo poster...",
+        promptLabel: "ছবি বা ভিডিওর জন্য বর্ণনা লিখুন",
+        ratioLabel: "ছবির অনুপাত",
+        genImg: "ছবি তৈরি করুন",
+        genVid: "ভিডিও তৈরি করুন (.webm)",
+        imgHeading: "ছবির প্রিভিউ",
+        vidHeading: "ভিডিও প্রিভিউ",
+        dlImg: "ছবি ডাউনলোড",
+        dlVid: "ভিডিও ডাউনলোড",
+        needPrompt: "আগে একটি প্রম্পট লিখুন।",
+        loadingImg: "ছবি লোড হচ্ছে...",
+        readyImg: "ছবি প্রস্তুত।",
+        renderingVid: "৫ সেকেন্ডের অ্যানিমেটেড ভিডিও রেন্ডার হচ্ছে...",
+        readyVid: "ভিডিও প্রস্তুত!",
+        videoUnsupported: "এই ব্রাউজারে WebM ভিডিও তৈরি সমর্থিত নয়।",
+        videoError: "ভিডিও তৈরি করা যায়নি। আবার চেষ্টা করুন।"
+      },
+      en: {
+        title: "Hasan Murad Munna AI Studio",
+        subtitle: "Free Image Generator & Canvas Video Maker (GitHub Pages Ready)",
+        toggle: "বাংলা",
+        placeholder: "Example: Futuristic Dhaka skyline at sunset, neon reflections, logo poster...",
+        promptLabel: "Describe the image or video you want",
+        ratioLabel: "Aspect ratio",
+        genImg: "Generate Image",
+        genVid: "Generate Video (.webm)",
+        imgHeading: "Image Preview",
+        vidHeading: "Video Preview",
+        dlImg: "Download Image",
+        dlVid: "Download Video",
+        needPrompt: "Please enter a prompt first.",
+        loadingImg: "Loading image...",
+        readyImg: "Image ready.",
+        renderingVid: "Rendering 5-second animated video...",
+        readyVid: "Video ready!",
+        videoUnsupported: "This browser does not support WebM video recording.",
+        videoError: "Could not create the video. Please try again."
+      }
+    };
+
+    let lang = "bn";
+    let imageRequestId = 0;
+    let videoUrl = null;
+    const $ = (id) => document.getElementById(id);
+
+    function applyLang() {
+      const t = i18n[lang];
+      $("title").textContent = t.title;
+      $("subtitle").textContent = t.subtitle;
+      $("langToggle").textContent = t.toggle;
+      $("prompt").placeholder = t.placeholder;
+      $("promptLabel").textContent = t.promptLabel;
+      $("ratio").setAttribute("aria-label", t.ratioLabel);
+      $("genImgBtn").textContent = t.genImg;
+      $("genVidBtn").textContent = t.genVid;
+      $("imgHeading").textContent = t.imgHeading;
+      $("vidHeading").textContent = t.vidHeading;
+      $("dlImg").textContent = t.dlImg;
+      $("dlVid").textContent = t.dlVid;
+    }
+
+    $("langToggle").addEventListener("click", () => {
+      lang = lang === "bn" ? "en" : "bn";
+      applyLang();
+    });
+
+    function drawFallbackPoster(promptText, w, h) {
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas 2D context is unavailable");
+      const gradient = ctx.createLinearGradient(0, 0, w, h);
+      gradient.addColorStop(0, "#0f172a");
+      gradient.addColorStop(0.5, "#312e81");
+      gradient.addColorStop(1, "#0284c7");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      for (let i = 0; i < 12; i++) {
+        ctx.beginPath();
+        ctx.arc((i * 197) % w, (i * 131) % h, 40 + (i % 5) * 22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = `bold ${Math.max(24, Math.floor(w / 24))}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText("AI STUDIO PREVIEW", w / 2, h * 0.42);
+      ctx.font = `${Math.max(16, Math.floor(w / 38))}px sans-serif`;
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText(promptText.slice(0, 65), w / 2, h * 0.54);
+      return canvas.toDataURL("image/png");
+    }
+
+    function generateImage() {
+      const promptText = $("prompt").value.trim();
+      if (!promptText) {
+        $("status").textContent = i18n[lang].needPrompt;
+        return;
+      }
+
+      const [width, height] = $("ratio").value.split("x").map(Number);
+      const seed = Math.floor(Math.random() * 1e7);
+      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(promptText)}?width=${width}&height=${height}&seed=${seed}&nologo=true`;
+      const requestId = ++imageRequestId;
+      const img = $("resultImg");
+
+      $("status").textContent = i18n[lang].loadingImg;
+      $("dlImg").style.display = "none";
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        if (requestId !== imageRequestId) return;
+        $("dlImg").href = img.src;
+        $("dlImg").style.display = "inline-block";
+        $("status").textContent = i18n[lang].readyImg;
+      };
+      img.onerror = () => {
+        if (requestId !== imageRequestId) return;
+        try {
+          const fallback = drawFallbackPoster(promptText, width, height);
+          img.onload = null;
+          img.onerror = null;
+          img.src = fallback;
+          $("dlImg").href = fallback;
+          $("dlImg").style.display = "inline-block";
+          $("status").textContent = i18n[lang].readyImg;
+        } catch (error) {
+          console.error("Could not create fallback image:", error);
+          $("status").textContent = i18n[lang].videoError;
+        }
+      };
+      img.src = url;
+    }
+
+    function generateVideo() {
+      const promptText = $("prompt").value.trim();
+      if (!promptText) {
+        $("status").textContent = i18n[lang].needPrompt;
+        return;
+      }
+      if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+        $("status").textContent = i18n[lang].videoUnsupported;
+        return;
+      }
+
+      const [width, height] = $("ratio").value.split("x").map(Number);
+      const scale = Math.min(1, 1280 / width, 720 / height);
+      const canvas = $("workCanvas");
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        $("status").textContent = i18n[lang].videoError;
+        return;
+      }
+
+      let stream;
+      let recorder;
+      try {
+        stream = canvas.captureStream(30);
+        const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+          ? "video/webm;codecs=vp9"
+          : "video/webm";
+        recorder = new MediaRecorder(stream, { mimeType });
+      } catch (error) {
+        console.error("Could not start video recording:", error);
+        if (stream) stream.getTracks().forEach((track) => track.stop());
+        $("status").textContent = i18n[lang].videoUnsupported;
+        return;
+      }
+
+      const chunks = [];
+      const img = $("resultImg");
+      const hasImg = img.complete && img.naturalWidth > 0;
+      const durationMs = 5000;
+      let start;
+
+      recorder.ondataavailable = (event) => {
+        if (event.data.size) chunks.push(event.data);
+      };
+      recorder.onerror = (event) => {
+        console.error("Video recording failed:", event.error);
+        stream.getTracks().forEach((track) => track.stop());
+        $("status").textContent = i18n[lang].videoError;
+      };
+      recorder.onstop = () => {
+        stream.getTracks().forEach((track) => track.stop());
+        if (videoUrl) URL.revokeObjectURL(videoUrl);
+        videoUrl = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+        const video = $("resultVid");
+        video.src = videoUrl;
+        video.style.display = "block";
+        $("dlVid").href = videoUrl;
+        $("dlVid").style.display = "inline-block";
+        $("status").textContent = i18n[lang].readyVid;
+      };
+
+      $("status").textContent = i18n[lang].renderingVid;
+      try {
+        recorder.start();
+      } catch (error) {
+        console.error("Could not start video recorder:", error);
+        stream.getTracks().forEach((track) => track.stop());
+        $("status").textContent = i18n[lang].videoError;
+        return;
+      }
+      start = performance.now();
+
+      function frame(now) {
+        const progress = Math.min(1, (now - start) / durationMs);
+        ctx.fillStyle = "#090d1a";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (hasImg) {
+          const zoom = 1 + progress * 0.12;
+          const drawWidth = canvas.width * zoom;
+          const drawHeight = canvas.height * zoom;
+          ctx.drawImage(img, (canvas.width - drawWidth) / 2, (canvas.height - drawHeight) / 2, drawWidth, drawHeight);
+        } else {
+          const gradient = ctx.createLinearGradient(0, 0, canvas.width * (0.4 + progress), canvas.height);
+          gradient.addColorStop(0, "#0284c7");
+          gradient.addColorStop(1, "#4f46e5");
+          ctx.fillStyle = gradient;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        const captionHeight = Math.min(120, Math.round(canvas.height * 0.18));
+        ctx.fillStyle = "rgba(2, 6, 23, 0.58)";
+        ctx.fillRect(0, canvas.height - captionHeight, canvas.width, captionHeight);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = `bold ${Math.max(16, Math.round(canvas.width / 45))}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillText(promptText.slice(0, 70), canvas.width / 2, canvas.height - Math.max(20, captionHeight / 2));
+
+        if (progress < 1) requestAnimationFrame(frame);
+        else recorder.stop();
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    $("genImgBtn").addEventListener("click", generateImage);
+    $("genVidBtn").addEventListener("click", generateVideo);
+    applyLang();
+  </script>
+</body>
+</html>
