@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hasan Murad Munna AI Studio: create video prompts and script outlines, then continue in Google Flow.">
+  <meta name="description" content="Hasan Murad Munna AI Studio: create script outlines and prepare prompts with AI.">
   <meta name="theme-color" content="#07111f">
   <link rel="canonical" href="https://hasancomputer892-bit.github.io/hasancomputer892-bit.github.io-/">
   <link rel="icon" href="https://github.com/hasancomputer892-bit.png" type="image/png">
@@ -27,25 +27,19 @@
       <div class="hero-copy">
         <div class="eyebrow" data-site-copy="eyebrow">AI creative workspace</div>
         <h1><span data-site-copy="hero-title">আপনার আইডিয়া থেকে তৈরি করুন</span></h1>
-        <p data-site-copy="hero-description">ভিডিওর জন্য prompt তৈরি করুন, ছোট script outline বানান, তারপর Google Flow-এ গিয়ে AI ভিডিও তৈরি করুন। ওয়েবসাইটটি static; AI generation Google Flow-এ হয় এবং সেখানে Google account দিয়ে sign in লাগতে পারে।</p>
+        <p data-site-copy="hero-description">ছোট script outline তৈরি করুন অথবা AI সহায়ক দিয়ে আপনার কাজের জন্য prompt প্রস্তুত করুন।</p>
       </div>
       <div class="hero-visual" aria-label="কম্পিউটারে কাজ করা একজন ক্রিয়েটরের illustration">
         <img src="./assets/creator-at-desk.svg" alt="কম্পিউটারে কাজ করা একজন ক্রিয়েটর">
       </div>
     </section>
     <section class="linkbar" aria-label="ওয়েবসাইটের লিংক"><label for="site-link" data-site-copy="site-link-label">এই ওয়েবসাইটের ঠিকানা</label><div class="linkrow"><input id="site-link" readonly value="https://hasancomputer892-bit.github.io/hasancomputer892-bit.github.io-/"><button id="copy-link" data-site-copy="copy-link" type="button">লিংক কপি</button></div></section>
-    <nav class="tabs" role="tablist" aria-label="Studio tools"><button class="tab" id="video-tab" data-site-copy="video-tab" role="tab" aria-controls="video-panel" aria-selected="true" type="button">ভিডিও prompt</button><button class="tab" id="script-tab" data-site-copy="script-tab" role="tab" aria-controls="script-panel" aria-selected="false" type="button">Script outline</button><button class="tab" id="ai-tab" data-site-copy="ai-tab" role="tab" aria-controls="ai-panel" aria-selected="false" type="button">AI সহায়ক</button></nav>
-    <section class="panel" id="video-panel" role="tabpanel" aria-labelledby="video-tab">
-      <h2 data-site-copy="video-title">ভিডিও prompt তৈরি করুন</h2><p class="muted" data-site-copy="video-help">আপনার ধারণা লিখে prompt বানান। এরপর কপি করে Google Flow-এ ব্যবহার করুন।</p>
-      <div class="grid"><div class="field full"><label for="video-idea" data-site-copy="video-idea-label">ভিডিওর ধারণা</label><textarea id="video-idea" data-site-placeholder="video-idea-placeholder" placeholder="উদাহরণ: বৃষ্টিভেজা ঢাকার রাস্তায় সাইকেল চালাচ্ছে এক কিশোর"></textarea></div><div class="field"><label for="video-style" data-site-copy="video-style-label">দৃশ্যের ধরন</label><select id="video-style" data-site-options="video-style"><option value="cinematic, natural lighting, detailed composition">সিনেমাটিক</option><option value="documentary, realistic camera movement, natural color">বাস্তবধর্মী</option><option value="colorful animation, expressive characters, smooth motion">অ্যানিমেশন</option><option value="soft light, calm pacing, dreamy atmosphere">স্বপ্নময়</option></select></div><div class="field"><label for="video-length" data-site-copy="video-length-label">দৈর্ঘ্য</label><select id="video-length" data-site-options="video-length"><option>5 seconds</option><option>8 seconds</option><option>10 seconds</option><option>15 seconds</option><option>30 seconds</option><option>1 minute</option><option>2 minutes</option><option>3 minutes</option><option>4 minutes</option><option>5 minutes</option><option>6 minutes</option><option>7 minutes</option><option>8 minutes</option><option>9 minutes</option><option>10 minutes</option></select></div></div>
-      <div class="actions"><button class="primary" id="make-video-prompt" data-site-copy="make-video-prompt" type="button">Prompt তৈরি</button><button id="copy-video-prompt" data-site-copy="copy-video-prompt" type="button">Prompt কপি</button><a class="button" data-site-copy="flow-video-label" data-site-link="flow-video" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer">Google Flow খুলুন ↗</a></div><h3 data-site-copy="video-output-title">আপনার prompt</h3><div class="output" id="video-output" aria-live="polite">আপনার ধারণা লিখে “Prompt তৈরি” চাপুন।</div>
-    </section>
-    <section class="panel" id="script-panel" role="tabpanel" aria-labelledby="script-tab" hidden>
+    <section class="panel" id="script-panel">
       <h2 data-site-copy="script-title">Script outline তৈরি করুন</h2><p class="muted" data-site-copy="script-help">এটি আপনার ব্রাউজারে চলা একটি outline helper; AI-লিখিত script নয়।</p>
       <div class="grid"><div class="field full"><label for="script-topic" data-site-copy="script-topic-label">গল্প বা ভিডিওর বিষয়</label><textarea id="script-topic" data-site-placeholder="script-topic-placeholder" placeholder="যেমন: এক শিক্ষার্থী নিজের প্রথম বিজ্ঞান মেলা জেতে"></textarea></div><div class="field"><label for="script-language" data-site-copy="script-language-label">ভাষা</label><select id="script-language" data-site-options="script-language"><option value="bn">বাংলা</option><option value="en">English</option></select></div><div class="field"><label for="script-format" data-site-copy="script-format-label">ফরম্যাট</label><select id="script-format" data-site-options="script-format"><option value="short">Short video</option><option value="story">গল্প</option><option value="promo">প্রচারমূলক ভিডিও</option></select></div></div>
       <div class="actions"><button class="primary" id="make-script" data-site-copy="make-script" type="button">Outline তৈরি</button><button id="copy-script" data-site-copy="copy-script" type="button">Outline কপি</button><a class="button" data-site-copy="flow-script-label" data-site-link="flow-script" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer">Google Flow খুলুন ↗</a></div><h3 data-site-copy="script-output-title">আপনার outline</h3><div class="output" id="script-output" aria-live="polite">বিষয় লিখে “Outline তৈরি” চাপুন।</div>
     </section>
-    <section class="panel" id="ai-panel" role="tabpanel" aria-labelledby="ai-tab" hidden>
+    <section class="panel" id="ai-panel">
       <h2 data-site-copy="ai-title">Gemini AI সহায়ক</h2>
       <p class="muted" data-site-copy="ai-help">আপনি যা বানাতে চান তা লিখুন। সাইটটি নিরাপদভাবে Gemini-এর জন্য prompt প্রস্তুত করবে।</p>
       <div class="grid">
@@ -63,9 +57,7 @@
         <a class="button" id="open-gemini" data-site-copy="open-gemini-label" data-site-link="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini খুলুন ↗</a>
       </div>
     </section>
-    <aside class="notice"><strong data-site-copy="notice-title">নোট:</strong> <span data-site-copy="notice-body">এই সাইট থেকে সরাসরি ভিডিও বা ছবি render হয় না—এখানে prompt/outline বানিয়ে Google Flow-এ এগিয়ে যান। Flow-এর availability ও sign-in Google-এর নিয়মের ওপর নির্ভরশীল।</span></aside>
   </main>
-  <footer><div class="wrap"><span data-site-copy="footer-text">Hasan Murad Munna AI Studio · মোবাইল ও কম্পিউটারে ব্যবহারযোগ্য ·</span> <a data-site-copy="footer-link" data-site-link="flow-footer" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer">Google Flow</a></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <section class="panel wrap" id="admin-panel" aria-labelledby="admin-title" hidden>
     <h2 id="admin-title">অ্যাডমিন কন্ট্রোল</h2>
@@ -104,15 +96,6 @@
   <script>
     (() => {
       const $ = (id) => document.getElementById(id);
-      const tabs = [[$('video-tab'), $('video-panel')], [$('script-tab'), $('script-panel')], [$('ai-tab'), $('ai-panel')]];
-      function showTab(selected) {
-        tabs.forEach(([tab, panel]) => {
-          const active = tab === selected;
-          tab.setAttribute('aria-selected', String(active));
-          panel.hidden = !active;
-        });
-      }
-      tabs.forEach(([tab]) => tab.addEventListener('click', () => showTab(tab)));
       let toastTimer;
       function toast(message) {
         const el = $('toast');
@@ -143,12 +126,6 @@
         }
       }
       $('copy-link').addEventListener('click', () => copyText($('site-link').value, 'লিংক পাওয়া যায়নি।'));
-      $('make-video-prompt').addEventListener('click', () => {
-        const idea = $('video-idea').value.trim();
-        if (!idea) { toast('আগে ভিডিওর ধারণা লিখুন।'); $('video-idea').focus(); return; }
-        $('video-output').textContent = `Create a ${$('video-length').value} video showing: ${idea}. Style: ${$('video-style').value}. Use coherent motion, clear subject framing, and no on-screen text unless requested.`;
-      });
-      $('copy-video-prompt').addEventListener('click', () => copyText($('video-output').textContent, 'আগে একটি prompt তৈরি করুন।'));
       $('make-script').addEventListener('click', () => {
         const topic = $('script-topic').value.trim();
         if (!topic) { toast('আগে গল্প বা ভিডিওর বিষয় লিখুন।'); $('script-topic').focus(); return; }
