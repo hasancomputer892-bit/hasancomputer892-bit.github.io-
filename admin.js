@@ -44,7 +44,11 @@ function collectDefaultSettings() {
     copy: keyedValues("data-site-copy", (element) => element.textContent),
     links: keyedValues("data-site-link", (element) => element.getAttribute("href")),
     placeholders: keyedValues("data-site-placeholder", (element) => element.placeholder),
-    options
+    options,
+    profile: {
+      pictureUrl: $("profile-picture").getAttribute("src"),
+      pictureAlt: $("profile-picture").getAttribute("alt")
+    }
   };
 }
 
@@ -74,6 +78,28 @@ function validateSettings(value) {
   }
   if (Object.keys(value).sort().join("\0") !== Object.keys(defaultSettings).sort().join("\0")) {
     throw new Error("Only the supported settings sections can be saved.");
+  }
+
+  if (!value.profile || typeof value.profile !== "object" || Array.isArray(value.profile)
+      || Object.keys(value.profile).sort().join("\0") !== ["pictureAlt", "pictureUrl"].sort().join("\0")) {
+    throw new Error("The profile section must contain pictureUrl and pictureAlt.");
+  }
+  if (typeof value.profile.pictureUrl !== "string"
+      || typeof value.profile.pictureAlt !== "string" || value.profile.pictureAlt.length > 500) {
+    throw new Error("Profile picture URL and alt text must be valid text.");
+  }
+  try {
+    if (value.profile.pictureUrl.startsWith("data:image/")) {
+      if (!/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/]+=*$/.test(value.profile.pictureUrl)
+          || value.profile.pictureUrl.length > 700000) {
+        throw new Error();
+      }
+    } else {
+      const pictureUrl = new URL(value.profile.pictureUrl);
+      if (pictureUrl.protocol !== "https:") throw new Error();
+    }
+  } catch {
+    throw new Error("Profile picture must be an HTTPS URL or a supported image smaller than 500 KB.");
   }
 
   validateStringMap(value.copy, defaultSettings.copy, "copy", 500);
@@ -134,6 +160,10 @@ function applySettings(value) {
       return option;
     }));
   }
+  $("profile-picture").src = settings.profile.pictureUrl;
+  $("profile-picture").alt = settings.profile.pictureAlt;
+  $("admin-profile-picture").value = settings.profile.pictureUrl;
+  $("admin-profile-preview").src = settings.profile.pictureUrl;
   document.title = settings.copy["page-title"];
   $("site-link").value = window.location.href.split("#")[0];
 }
@@ -144,6 +174,8 @@ function setStatus(message) {
 
 function showSettingsEditor(value) {
   settingsEditor.value = JSON.stringify(value, null, 2);
+  $("admin-profile-picture").value = value.profile.pictureUrl;
+  $("admin-profile-preview").src = value.profile.pictureUrl;
 }
 
 function getSettingsFromEditor() {
@@ -153,6 +185,7 @@ function getSettingsFromEditor() {
   } catch {
     throw new Error("JSON ফরম্যাট ঠিক নেই।");
   }
+  value.profile.pictureUrl = $("admin-profile-picture").value.trim();
   return validateSettings(value);
 }
 
@@ -162,6 +195,32 @@ function firebaseIsConfigured() {
     return typeof value === "string" && value.length > 0 && !value.startsWith("YOUR_");
   });
 }
+
+$("admin-profile-picture").addEventListener("input", () => {
+  $("admin-profile-preview").src = $("admin-profile-picture").value.trim();
+});
+
+$("admin-profile-file").addEventListener("change", () => {
+  const file = $("admin-profile-file").files?.[0];
+  if (!file) return;
+  if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) {
+    setStatus("শুধু JPG, PNG, WebP বা GIF ছবি নির্বাচন করুন।");
+    $("admin-profile-file").value = "";
+    return;
+  }
+  if (file.size > 500 * 1024) {
+    setStatus("ছবিটি 500 KB-এর ছোট হতে হবে।");
+    $("admin-profile-file").value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    $("admin-profile-picture").value = String(reader.result);
+    $("admin-profile-preview").src = String(reader.result);
+  };
+  reader.onerror = () => setStatus("ছবি পড়তে সমস্যা হয়েছে।");
+  reader.readAsDataURL(file);
+});
 
 $("admin-open").addEventListener("click", () => {
   panel.hidden = false;

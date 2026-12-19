@@ -14,4 +14,6 @@ The site remains publicly readable. Admin sign-in uses Firebase Authentication (
 
 Open **অ্যাডমিন লগইন**, sign in with an authorized Google account or phone number, then edit the JSON and save. It supports the site's displayed copy, HTTPS links, placeholders, and option labels. Option values are intentionally fixed so the prompt and outline tools continue working. The editor accepts plain text only; it does not save or render HTML.
 
+The header profile picture can be changed by either entering an HTTPS image URL or selecting a JPG, PNG, WebP, or GIF file under 500 KB. By default, the site uses the GitHub profile avatar.
+
 If a phone number and Google account should represent the same administrator, link those providers to the same Firebase Auth user in Firebase Authentication. Otherwise, add both resulting UIDs to both allowlists.
