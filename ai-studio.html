@@ -74,7 +74,10 @@
     img, video, canvas {
       width: 100%; border-radius: 10px; display: block; background: #050814;
     }
-    img:empty { display: none; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
     .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     a.dl {
       display: inline-block; text-decoration: none;
@@ -160,6 +163,7 @@
         dlVid: "ভিডিও ডাউনলোড",
         needPrompt: "আগে একটি প্রম্পট লিখুন।",
         loadingImg: "ছবি লোড হচ্ছে...",
+        imageError: "ছবি তৈরি করা যায়নি। আবার চেষ্টা করুন।",
         readyImg: "ছবি প্রস্তুত।",
         renderingVid: "৫ সেকেন্ডের অ্যানিমেটেড ভিডিও রেন্ডার হচ্ছে...",
         readyVid: "ভিডিও প্রস্তুত!",
@@ -181,6 +185,7 @@
         dlVid: "Download Video",
         needPrompt: "Please enter a prompt first.",
         loadingImg: "Loading image...",
+        imageError: "Could not create the image. Please try again.",
         readyImg: "Image ready.",
         renderingVid: "Rendering 5-second animated video...",
         readyVid: "Video ready!",
@@ -279,7 +284,7 @@
           $("status").textContent = i18n[lang].readyImg;
         } catch (error) {
           console.error("Could not create fallback image:", error);
-          $("status").textContent = i18n[lang].videoError;
+          $("status").textContent = i18n[lang].imageError;
         }
       };
       img.src = url;
