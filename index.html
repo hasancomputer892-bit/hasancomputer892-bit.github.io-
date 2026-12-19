@@ -3,6 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    if (localStorage.getItem('youtubeSubscribeConfirmed') !== 'true') {
+      location.replace('./subscribe.html');
+    }
+  </script>
   <meta name="description" content="Hasan Murad Munna's personal creative workspace.">
   <meta name="theme-color" content="#07111f">
   <link rel="canonical" href="https://hasancomputer892-bit.github.io/hasancomputer892-bit.github.io-/">

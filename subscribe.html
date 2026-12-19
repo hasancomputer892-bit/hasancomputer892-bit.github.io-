@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>চ্যানেল সাবস্ক্রাইব করুন</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --text: #0f172a;
+      --muted: #64748b;
+      --red: #ff0033;
+      --border: #e2e8f0;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+      padding: 24px;
+    }
+    main {
+      width: min(100%, 470px);
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(28px, 7vw, 44px);
+      box-shadow: 0 18px 55px rgba(15, 23, 42, 0.10);
+    }
+    .youtube-icon {
+      width: 64px;
+      height: 44px;
+      margin: 0 auto 18px;
+      border-radius: 12px;
+      background: var(--red);
+      display: grid;
+      place-items: center;
+    }
+    .youtube-icon::before {
+      content: "";
+      border-left: 16px solid #fff;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      margin-left: 4px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 7vw, 2.15rem); line-height: 1.2; }
+    p { margin: 0 auto 22px; color: var(--muted); }
+    .subscribe-wrap {
+      min-height: 52px;
+      display: grid;
+      place-items: center;
+      margin: 8px 0 18px;
+      border-radius: 12px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+    .subscribe-wrap iframe { width: 100%; max-width: 360px; height: 52px; border: 0; }
+    .channel-button,
+    .continue-button {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .channel-button {
+      color: #fff;
+      background: var(--red);
+      margin-bottom: 10px;
+    }
+    .channel-button:hover { background: #d9002d; }
+    .continue-button {
+      color: #fff;
+      background: var(--blue);
+    }
+    .continue-button:disabled {
+      color: #94a3b8;
+      background: #e2e8f0;
+      cursor: not-allowed;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      margin: 16px 0;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #334155;
+    }
+    .check-row input {
+      width: 18px;
+      height: 18px;
+      margin: 3px 0 0;
+      accent-color: var(--blue);
+    }
+    .note {
+      display: block;
+      margin-top: 14px;
+      color: #94a3b8;
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="youtube-icon" aria-hidden="true"></div>
+    <h1>চ্যানেলটি সাবস্ক্রাইব করুন</h1>
+    <p>মূল ওয়েবসাইট খুলতে আমাদের YouTube চ্যানেলটি সাবস্ক্রাইব করুন।</p>
+
+    <div class="subscribe-wrap" aria-label="YouTube সাবস্ক্রাইব বাটন">
+      <iframe
+        title="YouTube Subscribe"
+        src="https://www.youtube.com/subscribe_embed?channel=UCfrjL3ZIbUG0ITNKofwRYyA"
+        loading="eager"
+        allowtransparency="true">
+      </iframe>
+    </div>
+
+    <button class="channel-button" id="open-channel" type="button">YouTube-এ চ্যানেল খুলুন</button>
+
+    <label class="check-row" for="confirmed">
+      <input id="confirmed" type="checkbox">
+      <span>আমি YouTube-এ চ্যানেলটি সাবস্ক্রাইব করেছি।</span>
+    </label>
+
+    <button class="continue-button" id="continue" type="button" disabled>মূল ওয়েবসাইটে যান</button>
+    <small class="note">সাবস্ক্রিপশন যাচাই করার জন্য YouTube-এর লগইন প্রমাণ এই ওয়েবসাইটে পৌঁছায় না।</small>
+  </main>
+
+  <script>
+    const channelUrl = 'https://www.youtube.com/channel/UCfrjL3ZIbUG0ITNKofwRYyA';
+    const checkbox = document.getElementById('confirmed');
+    const continueButton = document.getElementById('continue');
+    const openChannelButton = document.getElementById('open-channel');
+
+    openChannelButton.addEventListener('click', () => {
+      window.open(channelUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    checkbox.addEventListener('change', () => {
+      continueButton.disabled = !checkbox.checked;
+    });
+
+    continueButton.addEventListener('click', () => {
+      if (!checkbox.checked) return;
+      localStorage.setItem('youtubeSubscribeConfirmed', 'true');
+      location.replace('./index.html');
+    });
+
+    if (localStorage.getItem('youtubeSubscribeConfirmed') === 'true') {
+      location.replace('./index.html');
+    }
+  </script>
+</body>
+</html>
